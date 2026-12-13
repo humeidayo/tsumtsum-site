@@ -160,7 +160,7 @@ html,body{max-width:100%;overflow-x:hidden;}
 
     <section class="card" id="ranking">
       <h2><span class="heading-mark" aria-hidden="true"></span>コイン稼ぎランキング</h2>
-      <p>「効率順」「1.3倍コイン順」「10万稼ぐ時間順」で並び替えできます。ツム名検索にも対応しています。</p>
+      <p>1分効率、1.3倍コイン、10万コインを稼ぐ時間で並べ替えられます。ツム名で検索しても、選んだ項目での全体順位を表示します。</p>
       <div class="controls">
         <input class="search-input" id="searchInput" type="text" placeholder="ツム名で検索" autocomplete="off" />
         <div class="sort-buttons">
@@ -358,11 +358,12 @@ html,body{max-width:100%;overflow-x:hidden;}
     const sortTime = document.getElementById("sortTime");
     function sortedData(){
       const keyword = searchInput.value.trim().normalize("NFKC").toLowerCase();
-      let arr = coinData.filter(d => d.name.normalize("NFKC").toLowerCase().includes(keyword));
+      const arr = [...coinData];
       if (sortMode === "efficiency") arr.sort((a,b)=>(b.eff13||0)-(a.eff13||0));
       if (sortMode === "coins") arr.sort((a,b)=>(b.coin13||0)-(a.coin13||0));
       if (sortMode === "time") arr.sort((a,b)=>(a.time100k||999999)-(b.time100k||999999));
-      return arr;
+      return arr.map((d, i) => ({ ...d, rank: i + 1 }))
+        .filter(d => d.name.normalize("NFKC").toLowerCase().includes(keyword));
     }
     function setSort(mode){
       sortMode = mode;
@@ -390,9 +391,9 @@ html,body{max-width:100%;overflow-x:hidden;}
     }
     function renderRanking(){
       const arr = sortedData();
-      rankingList.innerHTML = arr.map((d,i)=>`
+      rankingList.innerHTML = arr.map(d=>`
         <article class="rank-row">
-          <div class="rank-badge">${i+1}</div>
+          <div class="rank-badge">${d.rank}</div>
           <img class="rank-img" src="${imagePath(d)}" alt="${d.name}" width="54" height="54" loading="lazy">
           <div class="rank-main">
             <div class="rank-name">${d.name}</div>
