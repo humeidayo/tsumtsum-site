@@ -276,13 +276,13 @@ html,body{max-width:100%;overflow-x:hidden;}
     <div class="site-nav-links"><a href="index.html">攻略TOP</a><a href="latest-news.html">最新情報</a><a href="top20-analysis.html">実測研究</a><a href="coin-ranking.html">コイン順位</a><a href="medal-ranking.html" aria-current="page">メダル順位</a><a href="coin-beginner-guide.html">初心者</a><a href="app.html">記録</a><a href="coin-efficiency.html">効率</a><a href="correction-measure.html">補正</a><a href="how-to-use.html">完全ガイド</a></div>
   </div>
 </nav>
-<!-- 最終更新日：2026-12-13 -->
+<!-- 最終更新日：2026-12-23 -->
   <main class="page">
     <section class="hero" id="top">
       <span class="label">運営者の実測データ反映</span>
       <h1><span class="heading-mark" aria-hidden="true"></span>ツムツム メダル稼ぎ 運営者実測ランキング</h1>
       <p>運営者が保存した29件の記録をもとに、1分あたりのメダル効率と1万メダル到達の目安時間を比較できます。</p>
-      <p class="update-date">最終更新日：2026年12月13日</p>
+      <p class="update-date">最終更新日：2026年12月23日</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#top3">Top3</a>
         <a class="btn btn-secondary" href="#ranking">全順位</a>
@@ -290,7 +290,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         <a class="btn btn-secondary" href="coin-beginner-guide.html">初心者ガイド</a>
       </div>
     </section>
-    <section class="card" id="summary"><h2><span class="heading-mark" aria-hidden="true"></span>ランキング概要</h2><p class="lead">運営者が記録した29件のデータを掲載しています。順位は、元の実測表に記載された1分あたりのメダル効率を基準にしています。</p><div class="summary-grid"><div class="summary-box"><div class="summary-title">掲載ツム数</div><div class="summary-value" id="summaryCount">-</div></div><div class="summary-box"><div class="summary-title">最高効率</div><div class="summary-value" id="summaryBestEff">-</div></div><div class="summary-box"><div class="summary-title">最高メダル</div><div class="summary-value" id="summaryBestMedal">-</div></div><div class="summary-box"><div class="summary-title">1万最短目安</div><div class="summary-value" id="summaryFastest">-</div></div></div><div class="note">プレイ時間は記録した秒数を「分:秒」で表示しています。イベント条件やプレイ方法で結果は変わる可能性があります。 効率は元の実測表の計算値のため、表示したプレイ時間からの再計算とわずかに異なる場合があります。</div></section>
+    <section class="card" id="summary"><h2><span class="heading-mark" aria-hidden="true"></span>ランキング概要</h2><p class="lead">運営者が記録した29件のデータを掲載しています。順位は1分あたりの獲得メダル数を基準にしています。</p><div class="summary-grid"><div class="summary-box"><div class="summary-title">掲載ツム数</div><div class="summary-value" id="summaryCount">-</div></div><div class="summary-box"><div class="summary-title">最高効率</div><div class="summary-value" id="summaryBestEff">-</div></div><div class="summary-box"><div class="summary-title">最高メダル</div><div class="summary-value" id="summaryBestMedal">-</div></div><div class="summary-box"><div class="summary-title">1万最短目安</div><div class="summary-value" id="summaryFastest">-</div></div></div><div class="note">1分効率は「獲得メダル数 × 60 ÷ プレイ秒数」です。たとえばラプンツェル＋は2分50秒（170秒）で443枚なので、443 × 60 ÷ 170 ≒ 156.4枚/分です。順位と1万枚までの時間は、表示用に丸める前の効率で計算しています。</div></section>
     <p class="note"><strong>集計条件と限界：</strong>掲載値は運営者本人のフルアイテム実測表に基づきます。管理された同一条件で多数回試行した平均値ではありません。イベント、ボーナス、スキルレベル、操作方法で結果は変わるため、全プレイヤー共通の強さを断定する順位ではありません。</p>
     <p class="note"><a href="news-2026-12-rankings.html#medal">12月版の注目ツムと実測の解説（動画付き）</a></p>
     <section class="card" id="top3"><h2><span class="heading-mark" aria-hidden="true"></span>メダル効率 Top3</h2><div class="top-grid" id="topGrid"></div></section>
@@ -310,7 +310,7 @@ html,body{max-width:100%;overflow-x:hidden;}
         <a class="link-card" href="contact.html">お問い合わせ</a>
       </div></section>
 <footer class="footer">
-      <p class="footer-updated-date">最終更新日：<time datetime="2026-12-13">2026年12月13日</time></p>
+      <p class="footer-updated-date">最終更新日：<time datetime="2026-12-23">2026年12月23日</time></p>
 <p><a href="about.html">このサイトについて</a> / <a href="privacy.html">プライバシーポリシー</a> / <a href="contact.html">お問い合わせ</a></p>      <div class="site-disclosure">
         <p>非公式の個人運営サイトです。運営方針・広告・権利表記は<a href="about.html">このサイトについて</a>をご確認ください。</p>
       </div>
@@ -319,37 +319,48 @@ html,body{max-width:100%;overflow-x:hidden;}
   <nav class="bottom-nav" aria-label="ページ内メニュー"><a href="#top3">Top3</a><a href="#ranking">順位</a><a href="#howto">見方</a><a href="app.html">アプリ</a></nav>
 
 <script>
+    const oneDecimal = new Intl.NumberFormat("ja-JP", {
+      minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false
+    });
     const medalData = [
-      {"name":"魔法使いの弟子ミッキー＋","seconds":270,"medals":1272,"efficiency":282.7,"efficiencyRaw":282.6666666666667,"time10000":35.4,"time10000Raw":35.37735849056604,"image":"medal-plus-sorcerer-mickey.png"},
-      {"name":"マンダロリアン＋","seconds":330,"medals":1023,"efficiency":186,"efficiencyRaw":186,"time10000":53.8,"time10000Raw":53.763440860215056,"image":"medal-plus-mandalorian.png"},
-      {"name":"ティンカーベル＋","seconds":260,"medals":720,"efficiency":166.3,"efficiencyRaw":166.28175519630486,"time10000":60.1,"time10000Raw":60.138888888888886,"image":"medal-plus-tinker-bell.png"},
-      {"name":"アラジン＋","seconds":285,"medals":755,"efficiency":158.9,"efficiencyRaw":158.94736842105263,"time10000":62.9,"time10000Raw":62.913907284768214,"image":"medal-plus-aladdin.png"},
-      {"name":"ラプンツェル＋","seconds":170,"medals":443,"efficiency":154.4,"efficiencyRaw":154.3554006968641,"time10000":64.8,"time10000Raw":64.78555304740406,"image":"medal-rank-01.png"},
-      {"name":"マックィーン＋","seconds":200,"medals":483,"efficiency":145,"efficiencyRaw":145.04504504504504,"time10000":68.9,"time10000Raw":68.94409937888199,"image":"medal-rank-02.png"},
-      {"name":"ウッディ＋","seconds":270,"medals":650,"efficiency":144.4,"efficiencyRaw":144.44444444444446,"time10000":69.2,"time10000Raw":69.23076923076923,"image":"medal-rank-03.png"},
-      {"name":"ドナルド＋","seconds":160,"medals":379,"efficiency":142.5,"efficiencyRaw":142.4812030075188,"time10000":70.2,"time10000Raw":70.18469656992085,"image":"medal-rank-04.png"},
-      {"name":"クルエラ＋","seconds":200,"medals":460,"efficiency":138.1,"efficiencyRaw":138.13813813813815,"time10000":72.4,"time10000Raw":72.39130434782608,"image":"medal-rank-05.png"},
-      {"name":"アリエル＋","seconds":210,"medals":470,"efficiency":134.3,"efficiencyRaw":134.28571428571428,"time10000":74.5,"time10000Raw":74.46808510638299,"image":"medal-rank-06.png"},
-      {"name":"アリス＋","seconds":240,"medals":536,"efficiency":134,"efficiencyRaw":134,"time10000":74.6,"time10000Raw":74.6268656716418,"image":"medal-rank-07.png"},
-      {"name":"メイベル＋","seconds":310,"medals":682,"efficiency":131.5,"efficiencyRaw":131.4825525351841,"time10000":76.1,"time10000Raw":76.05571847507332,"image":"medal-rank-08.png"},
-      {"name":"バズ＋","seconds":260,"medals":560,"efficiency":129.3,"efficiencyRaw":129.33025404157044,"time10000":77.3,"time10000Raw":77.32142857142857,"image":"medal-rank-09.png"},
-      {"name":"ソラ＋","seconds":285,"medals":601,"efficiency":126.5,"efficiencyRaw":126.52631578947368,"time10000":79,"time10000Raw":79.03494176372712,"image":"medal-rank-10.png"},
-      {"name":"マリー＋","seconds":150,"medals":312,"efficiency":124.8,"efficiencyRaw":124.8,"time10000":80.1,"time10000Raw":80.12820512820512,"image":"medal-plus-marie.png"},
-      {"name":"ラーヤ＋","seconds":300,"medals":620,"efficiency":124,"efficiencyRaw":124,"time10000":80.6,"time10000Raw":80.64516129032258,"image":"medal-plus-raya.png"},
-      {"name":"シンバ＋","seconds":250,"medals":511,"efficiency":122.6,"efficiencyRaw":122.63018958483322,"time10000":81.5,"time10000Raw":81.54598825831702,"image":"medal-rank-11.png"},
-      {"name":"グーフィー＋","seconds":250,"medals":496,"efficiency":119,"efficiencyRaw":119.03047756179507,"time10000":84,"time10000Raw":84.01209677419354,"image":"medal-rank-12.png"},
-      {"name":"ダンボ＋","seconds":240,"medals":475,"efficiency":118.8,"efficiencyRaw":118.75,"time10000":84.2,"time10000Raw":84.21052631578948,"image":"medal-plus-dumbo.png"},
-      {"name":"ジェシー＋","seconds":350,"medals":689,"efficiency":118.2,"efficiencyRaw":118.18181818181819,"time10000":84.6,"time10000Raw":84.61538461538461,"image":"medal-plus-jessie.png"},
-      {"name":"グローグー＋","seconds":300,"medals":582,"efficiency":116.4,"efficiencyRaw":116.4,"time10000":85.9,"time10000Raw":85.91065292096219,"image":"medal-plus-grogu.png"},
-      {"name":"トレメイン夫人＋","seconds":210,"medals":394,"efficiency":112.6,"efficiencyRaw":112.57142857142857,"time10000":88.8,"time10000Raw":88.83248730964468,"image":"medal-rank-13.png"},
-      {"name":"ミッキー＋","seconds":180,"medals":331,"efficiency":110.3,"efficiencyRaw":110.33333333333333,"time10000":90.6,"time10000Raw":90.6344410876133,"image":"medal-rank-14.png"},
-      {"name":"ストームトルーパー＋","seconds":200,"medals":354,"efficiency":106.3,"efficiencyRaw":106.3063063063063,"time10000":94.1,"time10000Raw":94.0677966101695,"image":"medal-rank-15.png"},
-      {"name":"デイジー＋","seconds":210,"medals":371,"efficiency":106,"efficiencyRaw":106,"time10000":94.3,"time10000Raw":94.33962264150944,"image":"medal-rank-16.png"},
-      {"name":"プルート＋","seconds":240,"medals":419,"efficiency":104.8,"efficiencyRaw":104.75,"time10000":95.5,"time10000Raw":95.4653937947494,"image":"medal-rank-17.png"},
-      {"name":"ティアラミニー＋","seconds":225,"medals":357,"efficiency":95.2,"efficiencyRaw":95.2,"time10000":105,"time10000Raw":105.04201680672269,"image":"medal-rank-18.png"},
-      {"name":"おしりまんまるプー＋","seconds":225,"medals":357,"efficiency":95.2,"efficiencyRaw":95.2,"time10000":105,"time10000Raw":105.04201680672269,"image":"medal-plus-pooh.png"},
-      {"name":"江戸川コナン＋","seconds":210,"medals":316,"efficiency":90.3,"efficiencyRaw":90.28571428571429,"time10000":110.8,"time10000Raw":110.75949367088607,"image":"medal-rank-19.png"}
-    ];
+      {"name":"魔法使いの弟子ミッキー＋","seconds":270,"medals":1272,"image":"medal-plus-sorcerer-mickey.png"},
+      {"name":"マンダロリアン＋","seconds":330,"medals":1023,"image":"medal-plus-mandalorian.png"},
+      {"name":"ティンカーベル＋","seconds":260,"medals":720,"image":"medal-plus-tinker-bell.png"},
+      {"name":"アラジン＋","seconds":285,"medals":755,"image":"medal-plus-aladdin.png"},
+      {"name":"ラプンツェル＋","seconds":170,"medals":443,"image":"medal-rank-01.png"},
+      {"name":"マックィーン＋","seconds":200,"medals":483,"image":"medal-rank-02.png"},
+      {"name":"ウッディ＋","seconds":270,"medals":650,"image":"medal-rank-03.png"},
+      {"name":"ドナルド＋","seconds":160,"medals":379,"image":"medal-rank-04.png"},
+      {"name":"クルエラ＋","seconds":200,"medals":460,"image":"medal-rank-05.png"},
+      {"name":"アリエル＋","seconds":210,"medals":470,"image":"medal-rank-06.png"},
+      {"name":"アリス＋","seconds":240,"medals":536,"image":"medal-rank-07.png"},
+      {"name":"メイベル＋","seconds":310,"medals":682,"image":"medal-rank-08.png"},
+      {"name":"バズ＋","seconds":260,"medals":560,"image":"medal-rank-09.png"},
+      {"name":"ソラ＋","seconds":285,"medals":601,"image":"medal-rank-10.png"},
+      {"name":"マリー＋","seconds":150,"medals":312,"image":"medal-plus-marie.png"},
+      {"name":"ラーヤ＋","seconds":300,"medals":620,"image":"medal-plus-raya.png"},
+      {"name":"シンバ＋","seconds":250,"medals":511,"image":"medal-rank-11.png"},
+      {"name":"グーフィー＋","seconds":250,"medals":496,"image":"medal-rank-12.png"},
+      {"name":"ダンボ＋","seconds":240,"medals":475,"image":"medal-plus-dumbo.png"},
+      {"name":"ジェシー＋","seconds":350,"medals":689,"image":"medal-plus-jessie.png"},
+      {"name":"グローグー＋","seconds":300,"medals":582,"image":"medal-plus-grogu.png"},
+      {"name":"トレメイン夫人＋","seconds":210,"medals":394,"image":"medal-rank-13.png"},
+      {"name":"ミッキー＋","seconds":180,"medals":331,"image":"medal-rank-14.png"},
+      {"name":"ストームトルーパー＋","seconds":200,"medals":354,"image":"medal-rank-15.png"},
+      {"name":"デイジー＋","seconds":210,"medals":371,"image":"medal-rank-16.png"},
+      {"name":"プルート＋","seconds":240,"medals":419,"image":"medal-rank-17.png"},
+      {"name":"ティアラミニー＋","seconds":225,"medals":357,"image":"medal-rank-18.png"},
+      {"name":"おしりまんまるプー＋","seconds":225,"medals":357,"image":"medal-plus-pooh.png"},
+      {"name":"江戸川コナン＋","seconds":210,"medals":316,"image":"medal-rank-19.png"}
+    ].map(record => {
+      const efficiencyRaw = record.medals * 60 / record.seconds;
+      const time10000Raw = 10000 / efficiencyRaw;
+      return {
+        ...record, efficiencyRaw, time10000Raw,
+        efficiency: oneDecimal.format(efficiencyRaw),
+        time10000: oneDecimal.format(time10000Raw)
+      };
+    });
     const fmt = n => Number(n).toLocaleString("ja-JP");
     const formatPlayTime = seconds => {
       const totalSeconds = Math.max(0, Math.round(Number(seconds) || 0));
